@@ -22,7 +22,7 @@ The root configuration is a single Clojure map. Think of it as a complete bluepr
 
 EHR systems rarely let you log in with a single password. Often, you must complete a multi-step handshake. To handle this, `:auth` takes a **sequential vector of maps**. The engine processes each map from top to bottom, passing any temporary cookies or access tokens forward down the line.
 
-### Dynamic Variables (`:ref/...`)
+### Dynamic Variables: using references
 
 If a field needs a value that isn't known until the program runs (like a fresh token from a previous step or a patient ID passed on the fly), use a **namespaced keyword** starting with `:ref/`.
 
@@ -32,7 +32,7 @@ When the engine sees `:ref/my-variable`, it performs a strict lookup:
 2. If missing, it looks at the extraction instructions you set up in the preceding layer's `:bindings`.
 3. If it still can't find anything, **it halts immediately** and throws a detailed exception to prevent sending corrupted or unauthenticated data to the EHR.
 
-### The Injection Contract: `:bindings`
+### The Injection Contract: bindings
 
 The `:bindings` key is declared exclusively within the layer that needs to receive the data. It is a configuration map where the receiving layer tells the engine: "In order for me to construct my request, I need you to go to the global response map, extract a piece of data, and assign it to me locally."
 
@@ -45,7 +45,7 @@ This way, the sending layer does not know—nor does it care—who will consume 
 
 ### Auth Types & Field Contracts
 
-#### Strategy: `:api-key`
+#### Strategy :api-key
 
 Used when the EHR or an API Gateway simply requires a static token or an application identifier injected into the request headers.
 
@@ -60,7 +60,7 @@ Used when the EHR or an API Gateway simply requires a static token or an applica
  :client-id "integrator-service-id"}
 ```
 
-#### Strategy: `:basic-auth`
+#### Strategy :basic-auth
 
 A traditional username and password exchange, typically sent to a login endpoint to obtain a short-lived token.
 
@@ -79,7 +79,7 @@ A traditional username and password exchange, typically sent to a login endpoint
  :payload   {:grant_type "client_credentials"}}
 ```
 
-#### Strategy: `:oauth2`
+#### Strategy :oauth2
 
 The standard industry flow for server-to-server communication (Client Credentials). It is highly flexible; you can pass credentials cleanly or map custom internal structural payloads for unique vendor requirements.
 
@@ -100,7 +100,7 @@ The standard industry flow for server-to-server communication (Client Credential
  :client-secret "super-secret-oauth-string-xyz"}
 ```
 
-#### Strategy: `:smart-on-fhir/backend-services`
+#### Strategy :smart-on-fhir/backend-services
 
 The official, ultra-strict security standard for medical software talking server-to-server. Instead of passwords, it secures connections by generating an encrypted, short-lived JSON Web Token (JWT) locally using cryptographic keys.
 
@@ -126,7 +126,7 @@ The official, ultra-strict security standard for medical software talking server
  :private-key-path "resources/keys/production_private.pem"}
 ```
 
-#### Strategy: `:custom`
+#### Strategy :custom
 
 A safety valve map used when an EHR does something entirely proprietary. It lets you run a custom Clojure function to shuffle, transform, or fix data structures mid-pipeline.
 
@@ -141,7 +141,7 @@ A safety valve map used when an EHR does something entirely proprietary. It lets
  :data    {:target-node [:response :auth_context :token]}}
 ```
 
-## 2. Network Configuration (`:network-config`)
+## 2. Network Configuration (:network-config)
 
 This section acts as your network safety settings, dictating how long the client should wait for a slow EHR server and how to retry safely if a call drops.
 
@@ -156,7 +156,7 @@ This section acts as your network safety settings, dictating how long the client
 | `:retry-strategy`   | `Keyword` | No        | The mathematical rhythm of retries. Allowed options: `:linear` (wait exactly the same time every turn) or `:exponential` (double the wait time each failure).                             | `:exponential`      |
 | `:refresh-token-on` | `Vector`  | No        | A vector of HTTP status codes (usually `[401]`) that mean "Our token expired". When hit, the engine clears its cache, re-runs the entire `:auth` list from scratch, and retries the call. | `[401]`             |
 
-## 3. Endpoint Operations (`:operations`)
+## 3. Endpoint Operations (:operations)
 
 Operations are templates for the actual medical data endpoints you want to fetch. The engine reads these data maps and automatically compiles them into fast, fully executable Clojure functions.
 
@@ -171,7 +171,7 @@ Operations are templates for the actual medical data endpoints you want to fetch
 | `:base-headers`    | `Map`     | No        | Permanent HTTP headers that this specific operation always needs (e.g., custom payload formats or transaction rules). Can contain dynamic `:ref/...` lookups.                        | `{"Prefer" "respond-async"}`              |
 | `:description`     | `String`  | No        | Plain-text documentation explaining the real-world purpose of the endpoint for team readability.                                                                                     | `"Initialize an $export FHIR operation."` |
 
-## Complete Real-World Implementation (Standard Enterprise Layout)
+## Complete Real-World Implementation
 
 Here is what a complete, valid production blueprint looks like when connecting to a standard interoperable EHR gateway. It uses a clean dual-stage authentication layout (Perimeter Key + Strict OAuth2) and sets up safe routing properties. Notice how **none of the path segments or base URLs use messy trailing or leading slashes**.
 
