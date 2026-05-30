@@ -1,5 +1,3 @@
-# Adapter Configuration Guide
-
 This guide explains how to build the configuration map needed to connect your system to an Electronic Health Record (EHR) provider using `ehr-adapter`. In this library, everything is configured using plain Clojure data structures (maps, vectors, and keywords).
 
 ## The Root Configuration Map
