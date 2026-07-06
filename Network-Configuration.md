@@ -1,5 +1,3 @@
-# Network Configuration (`:network`)
-
 The `:network` map is where you plug in your actual HTTP client, configure request/response transformation layers (middlewares), and define how the adapter handles network failures and retries.
 
 ## Fields Reference
