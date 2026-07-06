@@ -108,6 +108,6 @@ For detailed information on each configuration section, see:
 
 - **[Authentication Strategies](https://github.com/SamuelCarriles/ehr-adapter/wiki/Authentication-Strategies)** — How to configure OAuth2, SMART on FHIR, Basic Auth, and custom authentication flows
 - **[Network Configuration](https://github.com/SamuelCarriles/ehr-adapter/wiki/Network-Configuration)** — HTTP client setup, middlewares, retries, and error handling
-- **[Endpoint Operations](#)** — Defining operations, using `:ref/...` in paths and requests, overriding at call time
+- **[Endpoint Operations](https://github.com/SamuelCarriles/ehr-adapter/wiki/Endpoint-Operations)** — Defining operations, using `:ref/...` in paths and requests, overriding at call time
 - **[OperationGroups](#)** — Grouping operations with shared path prefixes to reduce duplication
 - **[IO Transformers](#)** — Transforming input/output data at the operation level
