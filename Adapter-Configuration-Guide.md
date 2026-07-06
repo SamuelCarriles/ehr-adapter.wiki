@@ -106,7 +106,7 @@ The same template can be reused with different `ctx` maps for different environm
 
 For detailed information on each configuration section, see:
 
-- **[Authentication Strategies](#)** — How to configure OAuth2, SMART on FHIR, Basic Auth, and custom authentication flows
+- **[Authentication Strategies](https://github.com/SamuelCarriles/ehr-adapter/wiki/Authentication-Strategies)** — How to configure OAuth2, SMART on FHIR, Basic Auth, and custom authentication flows
 - **[Network Configuration](https://github.com/SamuelCarriles/ehr-adapter/wiki/Network-Configuration)** — HTTP client setup, middlewares, retries, and error handling
 - **[Endpoint Operations](#)** — Defining operations, using `:ref/...` in paths and requests, overriding at call time
 - **[OperationGroups](#)** — Grouping operations with shared path prefixes to reduce duplication
