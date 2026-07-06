@@ -110,4 +110,4 @@ For detailed information on each configuration section, see:
 - **[Network Configuration](https://github.com/SamuelCarriles/ehr-adapter/wiki/Network-Configuration)** — HTTP client setup, middlewares, retries, and error handling
 - **[Endpoint Operations](https://github.com/SamuelCarriles/ehr-adapter/wiki/Endpoint-Operations)** — Defining operations, using `:ref/...` in paths and requests, overriding at call time
 - **[OperationGroups](https://github.com/SamuelCarriles/ehr-adapter/wiki/Operation-Groups)** — Grouping operations with shared path prefixes to reduce duplication
-- **[IO Transformers](#)** — Transforming input/output data at the operation level
+- **[IO Transformers](https://github.com/SamuelCarriles/ehr-adapter/wiki/IO-Transformers)** — Transforming input/output data at the operation level
