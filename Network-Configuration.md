@@ -91,6 +91,3 @@ Some HTTP clients accept an optional client object. Passing it here allows the a
           :client          my-client
           :middlewares     [bb-http-client/wrap]}
 ```
-
----
-**Next:** [Authentication Strategies](#) • [Endpoint Operations](#) • [OperationGroups](#) • [IO Transformers](#)
