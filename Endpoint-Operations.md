@@ -135,6 +135,6 @@ The runtime `:request` is **deep-merged** with the static configuration:
 
 ## Related Topics
 
-- **Grouping operations with shared prefixes:** When multiple operations share a common path prefix (e.g., all start with `"Patient/"`), you can use [OperationGroups](#) to avoid repetition and improve organization.
+- **Grouping operations with shared prefixes:** When multiple operations share a common path prefix (e.g., all start with `"Patient/"`), you can use [OperationGroups](https://github.com/SamuelCarriles/ehr-adapter/wiki/Operation-Groups) to avoid repetition and improve organization.
 
 - **Transforming input/output:** If you need to transform the context before execution or the response after execution, you can use [IO Transformers](#) at the operation level.
