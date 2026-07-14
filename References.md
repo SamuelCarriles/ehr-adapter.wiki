@@ -183,6 +183,9 @@ The system includes validation for the most common types:
 - map - Clojure maps
 - vector - Clojure vectors
 
+**Others:**
+- fn - Clojure function
+
 ### Extending the system with custom types
 
 The type system is extensible via the `validate` multimethod. You can add domain-specific types while maintaining system coherence.
