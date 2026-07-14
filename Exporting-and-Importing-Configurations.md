@@ -24,14 +24,14 @@ When you export a configuration, the engine walks through the entire structure a
 
 **After export:**
 ```clojure
-{:network {:request-handler :ref/network.request-handler
-           :middlewares [:ref/network.middlewares.0 
-                        :ref/network.middlewares.1]}
+{:network {:request-handler :ref#fn/network.request-handler
+           :middlewares [:ref#fn/network.middlewares.0 
+                        :ref#fn/network.middlewares.1]}
  :auth {:initial [{:type :custom
-                   :handler :ref/auth.initial.0.handler}]}}
+                   :handler :ref#fn/auth.initial.0.handler}]}}
 ```
 
-The `:ref` keywords tell you exactly where each function was in the original structure, making it easy to supply them back when importing.
+The `:ref#fn/...` keywords tell you exactly where each function was in the original structure, making it easy to supply them back when importing.
 
 ## Exporting Configurations
 
@@ -139,8 +139,8 @@ Example: `test.clinic-20241219-143022.edn`
 (def imported (io/import {:format :edn :file file}))
 ;; => {:domain :test/clinic
 ;;     :base-url "https://api.example.com"
-;;     :network {:request-handler :ref/network.request-handler
-;;               :middlewares [:ref/network.middlewares.0]}
+;;     :network {:request-handler :ref#fn/network.request-handler
+;;               :middlewares [:ref#fn/network.middlewares.0]}
 ;;     ...}
 ```
 
@@ -171,8 +171,8 @@ Example: `test.clinic-20241219-143022.edn`
 (def template-config
   {:domain :ehr/production
    :base-url :ref/base-url
-   :network {:request-handler :ref/request-handler
-             :middlewares [:ref/middleware-0 :ref/middleware-1]}
+   :network {:request-handler :ref#fn/request-handler
+             :middlewares [:ref#fn/middleware-0 :ref#fn/middleware-1]}
    :auth {:initial [{:type :smart-on-fhir/backend-services
                      :client-id :ref/client-id
                      :private-key :ref/private-key
