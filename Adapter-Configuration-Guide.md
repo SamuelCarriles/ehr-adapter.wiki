@@ -16,9 +16,9 @@ The root configuration is validated against a strict schema (via [Malli](https:/
 |---------------|---------------------|----------|-------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------|
 | `:domain`     | `Qualified Keyword` | **Yes**  | A unique, namespaced keyword identifying this adapter instance (e.g. `:eclinicalworks/tenant-beta`).                                                 | —                                          |
 | `:base-url`   | `String`            | **Yes**  | The root web address of the EHR API. **No trailing slash.**                                                                                          | —                                          |
-| `:network`    | `Map`               | **Yes**  | Contains your HTTP client function, middlewares, and retry/resiliency settings.                                                                      | [Network Configuration](#)               |
-| `:auth`       | `Map`               | No       | Authentication configuration with `:initial` (login sequence) and optional `:refresh` (token renewal).                                               | [Authentication Strategies](#)           |
-| `:operations` | `Vector`            | No       | List of endpoint templates or operation groups that the engine compiles into callable functions.                                                     | [Endpoint Operations](#), [OperationGroups](#) |
+| `:network`    | `Map`               | **Yes**  | Contains your HTTP client function, middlewares, and retry/resiliency settings.                                                                      | [Network Configuration](https://github.com/SamuelCarriles/ehr-adapter/wiki/Network-Configuration)               |
+| `:auth`       | `Map`               | No       | Authentication configuration with `:initial` (login sequence) and optional `:refresh` (token renewal).                                               | [Authentication Strategies](https://github.com/SamuelCarriles/ehr-adapter/wiki/Authentication-Strategies)           |
+| `:operations` | `Vector`            | No       | List of endpoint templates or operation groups that the engine compiles into callable functions.                                                     |  [Endpoint Operations](https://github.com/SamuelCarriles/ehr-adapter/wiki/Endpoint-Operations)|
 
 ### Important things to know upfront
 
